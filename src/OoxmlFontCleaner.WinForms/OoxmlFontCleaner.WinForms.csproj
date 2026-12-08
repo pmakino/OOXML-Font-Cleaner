@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OoxmlFontCleaner.WinForms</RootNamespace>
+    <AssemblyName>OOXML-Font-Cleaner</AssemblyName>
+    <ApplicationTitle>OOXML Font Cleaner</ApplicationTitle>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Core ロジックを単一 exe に直接コンパイル統合（Core.dll 不要・テスト用 Core プロジェクトとソース共有） -->
+    <Compile Include="..\OoxmlFontCleaner.Core\Models\*.cs" Link="Core\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\OoxmlFontCleaner.Core\Services\*.cs" Link="Core\Services\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

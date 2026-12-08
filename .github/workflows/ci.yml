@@ -1,0 +1,33 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build (Release)
+        run: dotnet build OoxmlFontCleaner.sln -c Release
+
+      - name: Run Tests
+        run: dotnet test OoxmlFontCleaner.sln -c Release --no-build --verbosity normal
+
+      - name: Upload Release Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: OOXML-Font-Cleaner-win-net48
+          path: src/OoxmlFontCleaner.WinForms/bin/Release/net48/OOXML-Font-Cleaner.exe
